@@ -1,26 +1,203 @@
 @import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+@import "leaflet-routing-machine/dist/leaflet-routing-machine.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@layer base {
+  body {
+    @apply text-gray-900 bg-gray-50;
+    font-family: Arial, Helvetica, sans-serif;
+  }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-bold text-gray-900;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  p {
+    @apply text-gray-700;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+  z-index: 1;
+  border-radius: 0.75rem;
+}
+
+.map-container {
+  height: 500px;
+  width: 100%;
+  border-radius: 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .map-container {
+    height: 600px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .map-container {
+    height: 700px;
+  }
+}
+
+.leaflet-default-icon-path {
+  background-image: url(https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png);
+}
+
+.map-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f3f4f6;
+  border-radius: 0.5rem;
+}
+
+.card {
+  @apply bg-white rounded-lg shadow-lg overflow-hidden;
+}
+
+.card-content {
+  @apply p-6;
+}
+
+.btn-primary {
+  @apply bg-green-700 text-white px-4 py-2 rounded-lg hover:bg-green-800 transition font-medium;
+}
+
+.btn-secondary {
+  @apply bg-gray-200 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-300 transition font-medium;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Map popup styles */
+.custom-popup .leaflet-popup-content-wrapper {
+  border-radius: 12px;
+  padding: 0;
+  overflow: hidden;
+  box-shadow:
+    0 10px 15px -3px rgb(0 0 0 / 0.1),
+    0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+/* User Location Marker Animation */
+.user-location-marker {
+  background: transparent;
+  border: none;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+  70% {
+    transform: scale(1.2);
+    opacity: 0.2;
+  }
+  100% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse {
+  animation: pulse 2s infinite;
+}
+
+/* Routing Control Styles */
+.leaflet-routing-container {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  font-family: system-ui, -apple-system, sans-serif;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.leaflet-routing-container h2 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #166534;
+  padding: 8px 12px;
+  margin: 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.leaflet-routing-alt {
+  font-size: 12px;
+  padding: 8px 12px;
+}
+
+.leaflet-routing-alt table {
+  width: 100%;
+}
+
+.leaflet-routing-alt tr {
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.leaflet-routing-alt td {
+  padding: 4px 0;
+}
+
+.custom-popup .leaflet-popup-content {
+  margin: 0;
+  min-width: 220px;
+}
+
+.custom-popup .leaflet-popup-tip {
+  background: white;
+}
+
+@media (max-width: 640px) {
+  .custom-popup .leaflet-popup-content {
+    min-width: 180px;
+  }
+
+  .custom-popup .leaflet-popup-content-wrapper {
+    max-width: 260px;
+  }
+}
+
+/* Optional dropdown animation helpers */
+.dropdown-enter {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+.dropdown-enter-active {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.dropdown-exit {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.dropdown-exit-active {
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 150ms ease, transform 150ms ease;
 }
